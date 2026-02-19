@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>HELIUM² | Experiment Lab</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <style>
+        :root {
+            --bg: #ffffff;
+            --text: #000000;
+            --accent: #2563eb;
+            --dim: #64748b;
+            --gold: #f59e0b;
+            --card-bg: #f8fafc;
+            --border: #e2e8f0;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { 
+            font-family: 'Inter', sans-serif; 
+            background: var(--bg); 
+            color: var(--text);
+            scroll-behavior: smooth;
+            line-height: 1.6;
+        }
+
+        /* --- HEADER --- */
+        header {
+            position: sticky;
+            top: 0;
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            border-bottom: 1px solid var(--border);
+            z-index: 1000;
+        }
+        .nav-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        .brand-text { font-weight: 900; font-size: 1.8rem; letter-spacing: -2px; cursor: pointer; text-decoration: none; color: #000; }
+        .nav-links a {
+            text-decoration: none;
+            color: var(--text);
+            font-weight: 700;
+            font-size: 0.75rem;
+            text-transform: uppercase;
+            letter-spacing: 1.5px;
+            margin-left: 30px;
+            transition: 0.3s;
+        }
+        .nav-links a:hover { color: var(--accent); }
+
+        /* --- CONTENT WRAPPER --- */
+        .container { max-width: 1100px; margin: 0 auto; padding: 0 20px; }
+
+        /* --- ABOUT SECTION --- */
+        #about { padding: 100px 0 60px; }
+        .section-label { font-size: 0.7rem; font-weight: 800; letter-spacing: 6px; text-transform: uppercase; color: var(--accent); margin-bottom: 30px; display: block; }
+        .hero-statement { font-size: clamp(1.8rem, 4vw, 3rem); font-weight: 800; line-height: 1.2; letter-spacing: -1px; margin-bottom: 30px; }
+        .hero-sub { font-size: 1.2rem; color: var(--dim); max-width: 700px; margin-bottom: 40px; }
+
+        .team-grid { display: flex; gap: 40px; flex-wrap: wrap; margin-top: 50px; border-top: 1px solid var(--border); padding-top: 40px; }
+        .member { font-weight: 900; font-size: 1.2rem; }
+
+        /* --- NEWS SECTION --- */
+        #news { padding: 60px 0; }
+        .news-card {
+            background: var(--card-bg);
+            border: 1px solid var(--border);
+            border-left: 5px solid var(--accent);
+            padding: 30px;
+            border-radius: 4px;
+            display: flex;
+            align-items: flex-start;
+            gap: 20px;
+        }
+        .news-tag { background: var(--accent); color: white; padding: 4px 10px; font-size: 0.65rem; font-weight: 900; border-radius: 2px; }
+
+        /* --- DEPLOYMENTS --- */
+        #deployments { padding: 100px 0; }
+        .deployment-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(400px, 1fr)); gap: 40px; }
+        
+        .project-card { 
+            background: #000; 
+            color: #fff; 
+            padding: 50px; 
+            border-radius: 12px; 
+            transition: 0.3s; 
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+        }
+        .project-card:hover { transform: translateY(-5px); }
+        .project-card h3 { color: var(--gold); font-size: 2.2rem; margin-bottom: 15px; font-weight: 800; }
+        .project-img { width: 100%; height: 200px; object-fit: contain; margin-bottom: 30px; border-radius: 4px; background: #111; }
+
+        /* --- BUTTONS --- */
+        .btn-main { 
+            display: inline-block;
+            padding: 18px 45px; 
+            background: #fff; 
+            color: #000; 
+            border: none; 
+            font-weight: 700; 
+            cursor: pointer; 
+            text-transform: uppercase; 
+            letter-spacing: 2px; 
+            border-radius: 4px;
+            text-decoration: none;
+            text-align: center;
+            transition: 0.3s;
+        }
+        .btn-main:hover { background: var(--accent); color: #fff; }
+
+        /* --- FOOTER --- */
+        footer { text-align: center; padding: 120px 20px; border-top: 1px solid var(--border); background: var(--card-bg); }
+        .social-link { color: var(--text); font-size: 1.5rem; margin: 0 20px; transition: 0.3s; }
+        .social-link:hover { color: var(--accent); }
+
+        @media (max-width: 850px) { 
+            .deployment-grid { grid-template-columns: 1fr; }
+            .nav-links { display: none; }
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="nav-container">
+            <a href="#" class="brand-text">HELIUM²</a>
+            <nav class="nav-links">
+                <a href="#about">About</a>
+                <a href="#news">News</a>
+                <a href="#deployments">Deployments</a>
+                <a href="https://www.linkedin.com/company/helium-2/" target="_blank"><i class="fab fa-linkedin"></i></a>
+                <a href="https://www.instagram.com/helium2__/" target="_blank"><i class="fab fa-instagram"></i></a>
+            </nav>
+        </div>
+    </header>
+
+    <div class="container">
+        
+        <section id="about">
+            <span class="section-label">01 / OUR MISSION</span>
+            <h1 class="hero-statement">
+                We build what others think doesn't work digitally—from high-stakes games to advanced system models.
+            </h1>
+            <p class="hero-sub">
+                HELIUM² is a specialized laboratory where we engineer high-performance protocols and immersive experiences that redefine the boundaries of modern development.
+            </p>
+            
+            <div class="team-grid">
+                <div class="member">Mahadev J</div>
+                <div class="member">Rafa Ansar</div>
+                <div class="member">Abhin Rajeev</div>
+                <div class="member">Raiza Ansar</div>
+            </div>
+        </section>
+
+        <section id="news">
+            <span class="section-label">02 / LOGS & UPDATES</span>
+            <div class="news-card">
+                <span class="news-tag">SYSTEM UPDATE</span>
+                <div>
+                    <p style="font-weight: 800; font-size: 1.1rem;">Dual Deployment Active</p>
+                    <p style="color: var(--dim); font-size: 0.95rem;">Successfully integrated our core logic frameworks with the SL&S portal and Chor & Cop Syndicate environment.</p>
+                </div>
+            </div>
+        </section>
+
+        <section id="deployments">
+            <span class="section-label">03 / ACTIVE DEPLOYMENTS</span>
+            <div class="deployment-grid">
+                
+                <div class="project-card">
+                    <img src="WhatsApp Image 2026-02-19 at 8.56.08 PM.jpeg" alt="Chor & Cop" class="project-img">
+                    <h3>CHOR & COP</h3>
+                    <p style="opacity: 0.7; margin-bottom: 30px;">Syndicate Edition. A premier tactical simulation proving our core logic frameworks.</p>
+                    <a href="https://mahadevvvj-ux.github.io/Chor-Cop-/" target="_blank" class="btn-main" style="background:var(--gold);">Launch Game</a>
+                </div>
+
+                <div class="project-card" style="background: #fff; color: #000; border: 1px solid var(--border);">
+                    <img src="Screenshot 2026-02-19 205636.png" alt="SL&S" class="project-img">
+                    <h3>SL&S</h3>
+                    <p style="color: var(--dim); margin-bottom: 30px;">Secure Liaison & Systems. Proprietary high-tier encryption portal for advanced data modeling.</p>
+                    <a href="https://mahadevvvj-ux.github.io/SL-S/" target="_blank" class="btn-main" style="background:var(--accent); color: #fff;">Access Portal</a>
+                </div>
+
+            </div>
+        </section>
+
+    </div>
+
+    <footer>
+        <div class="brand-text" style="font-size: 2.5rem; margin-bottom: 30px;">HELIUM²</div>
+        <div style="margin-bottom: 50px;">
+            <a href="https://www.linkedin.com/company/helium-2/" target="_blank" class="social-link"><i class="fab fa-linkedin"></i></a>
+            <a href="https://www.instagram.com/helium2__/" target="_blank" class="social-link"><i class="fab fa-instagram"></i></a>
+        </div>
+        <p style="color: var(--dim); font-size: 0.75rem; letter-spacing: 5px; text-transform: uppercase;">PRECISION • SCALABILITY • INNOVATION</p>
+        <p style="color: #ccc; font-size: 0.7rem; margin-top: 30px;">&copy; 2026 HELIUM² LABS. ALL SYSTEMS NOMINAL.</p>
+    </footer>
+
+</body>
+</html>
